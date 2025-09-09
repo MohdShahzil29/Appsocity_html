@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <style>
+      /* Reset and base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .fw-bold {
+        font-weight: bold;
+      }
+
+      /* Hero Carousel */
+      .hero-carousel {
+        position: relative;
+        width: 100%;
+      }
+
+      .hero-track {
+        overflow-x: auto;
+        overflow-y: hidden;
+        display: flex;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+      }
+
+      .hero-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .carousel-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+      }
+
+      .hero-carousel img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin-top: 7rem;
+      }
+
+      .carousel-control {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        background: rgba(0, 0, 0, 0.4);
+        color: #fff;
+        border: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .carousel-control.prev {
+        left: 12px;
+      }
+      .carousel-control.next {
+        right: 12px;
+      }
+
+      /* Desktop-only buttons */
+      @media (max-width: 768px) {
+        .carousel-control {
+          display: none;
+        }
+      }
+
+      /* Mobile image sizing tweak */
+      @media (max-width: 768px) {
+        .hero-carousel img {
+          max-height: 50vh;
+          object-fit: contain;
+          margin-top: 4rem;
+        }
+      }
+
+      /* Accounting Section */
+      .accounting-section {
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .accounting-section h1 {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #0033cc;
+      }
+
+      .accounting-section p {
+        max-width: 800px;
+        margin: 0 auto 30px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #002b7f;
+      }
+
+      .accounting-section button {
+        background-color: #002b7f;
+        color: #fff;
+        border: none;
+        padding: 14px 30px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .accounting-section button:hover {
+        background-color: #003fcc;
+      }
+
+      .secondTextColor {
+        color: #001f79;
+      }
+
+      /* Feature card css */
+      .homeSection {
+        background-color: #001f79;
+        color: white;
+        position: relative;
+      }
+
+      .textAdjust {
+        color: white;
+        margin-bottom: 40px;
+      }
+
+      /* Custom Grid System */
+      .custom-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin: -8px; /* Negative margin to counteract column padding */
+        justify-content: center;
+      }
+
+      .custom-col {
+        padding: 8px;
+        width: 100%;
+      }
+
+      @media (min-width: 576px) {
+        .custom-col {
+          width: 50%;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .custom-col {
+          width: 33.3333%;
+        }
+      }
+
+      @media (min-width: 992px) {
+        .custom-col {
+          width: 25%;
+        }
+      }
+
+      .desktop-grid {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .desktop-grid {
+          display: block;
+        }
+        .mobile-swiper {
+          display: none;
+        }
+      }
+
+      .mobile-swiper {
+        padding: 0 10px;
+      }
+
+      /* Feature Card Styles */
+      .feature-card {
+        background-color: #ffffff;
+        min-height: 340px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-card-top {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 0;
+        flex-shrink: 0;
+      }
+
+      .feature-card-bottom {
+        margin-top: auto;
+        padding: 20px 15px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Icon */
+      .feature-icon {
+        width: 100px;
+        height: 100px;
+        font-size: 3.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #005eb8;
+      }
+
+      /* Colors */
+      .bg-blue {
+        background-color: #d7edff;
+      }
+
+      .bg-white {
+        background-color: #ffffff;
+      }
+
+      /* Text styles */
+      .feature-card-bottom h5 {
+        margin-bottom: 10px;
+        color: #003366;
+      }
+
+      .feature-card-bottom p {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .bottom-curve {
+        border-bottom-left-radius: 100px;
+        border-bottom-right-radius: 100px;
+        height: 200px;
+      }
+
+      .top-curve {
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+        height: 200px;
+      }
+
+      .swiper {
+        padding-bottom: 50px;
+      }
+
+      .swiper-pagination-bullet {
+        background: #005eb8;
+        opacity: 1;
+      }
+
+      .swiper-pagination-bullet-active {
+        background: #003366;
+      }
+
+      /* SVG Top Curve for Bottom Section */
+      .svg-top-curve {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        width: 100%;
+        line-height: 0;
+        z-index: 1;
+      }
+
+      /* FeatureCard Top Color Classes */
+      .feature-teal {
+        background-color: #00748c !important;
+      }
+
+      .feature-salmon {
+        background-color: rgb(164, 14, 19) !important;
+      }
+
+      .feature-pink {
+        background-color: #d22c7a !important;
+      }
+
+      .feature-purple {
+        background-color: #6657a1 !important;
+      }
+
+      .feature-yellow {
+        background-color: #ecad30 !important;
+      }
+
+      .feature-green {
+        background-color: #3ca381 !important;
+      }
+
+      .feature-ligh_Pink {
+        background-color: #d22c7a !important;
+      }
+
+      .feature_baby_pink {
+        background-color: #ff0088 !important;
+      }
+
+      .feature_light_yellow {
+        background-color: #efcf00 !important;
+      }
+
+      .feature_dark_red {
+        background-color: #ea0008 !important;
+      }
+
+      .textcolor {
+        color: rgb(0, 53, 206) !important;
+        margin-top: 15px;
+      }
+
+      .text-white {
+        color: white !important;
+      }
+
+      .text-light {
+        color: #f8f9fa !important;
+      }
+
+      .text-black {
+        color: black;
+      }
+
+      .small {
+        font-size: 0.875rem;
+      }
+
+      .position-relative {
+        position: relative;
+      }
+
+      .curve-container {
+        height: 100%;
+      }
+
+      .why-choose {
+        padding: 60px 20px;
+      }
+
+      .choose-card {
+        background: #eaf6ff;
+        border-radius: 16px;
+        overflow: hidden;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .choose-card-top {
+        background: #002b7f;
+        padding: 40px 0;
+        border-bottom-left-radius: 120px;
+        border-bottom-right-radius: 120px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .choose-card-top img {
+        width: 60px;
+        height: 60px;
+        filter: brightness(0) invert(1); /* white icon */
+      }
+
+      .choose-card-bottom {
+        padding: 20px;
+      }
+      .custom-class {
+        margin-bottom: 16px;
+      }
+
+      .choose-card-bottom h5 {
+        color: #0033cc;
+        margin-bottom: 10px;
+      }
+
+      .choose-card-bottom p {
+        color: #333;
+        font-size: 0.95rem;
+      }
+
+      /* Desktop grid */
+      .desktop-grid {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .desktop-grid {
+          display: block;
+        }
+        .mobile-swiper {
+          display: none;
+        }
+      }
+
+      .tabs {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        border-bottom: 2px solid transparent;
+        flex-wrap: wrap; /* responsive */
+      }
+
+      .tab {
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 8px 0;
+        position: relative;
+        color: #0066ff;
+        transition: all 0.3s ease;
+      }
+
+      .tab.active {
+        color: #001f66;
+        font-weight: bold;
+      }
+
+      .tab.active::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #0066ff;
+        border-radius: 2px;
+      }
+
+      .tab-content {
+        display: none;
+        margin-top: 30px;
+        font-size: 18px;
+        color: #333;
+      }
+
+      .tab-content.active {
+        display: block;
+        text-align: center;
+      }
+
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 24px;
+        background: #002080;
+        color: #fff;
+        font-weight: bold;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #0040ff;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .tabs {
+          gap: 20px;
+        }
+        .tab {
+          font-size: 16px;
+        }
+      }
+
+      .app-info-section {
+        position: relative;
+        overflow: hidden;
+        width: 99.1vw;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      /* 🎨 Gradient Background */
+      .background-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: radial-gradient(
+            ellipse 100% 80% at bottom center,
+            #001f79 0%,
+            #dce5ff 60%,
+            #ffffff 100%
+          ),
+          radial-gradient(
+            ellipse 80% 50% at top center,
+            #ffffff 0%,
+            #dce5ff 50%,
+            #001f79 100%
+          );
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-bottom: 465px;
+        margin-top: 40px;
+      }
+
+      .phone-image-wrapper {
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+      }
+
+      .phone-image {
+        max-height: 400px;
+        width: auto;
+      }
+
+      /* Button Style */
+      .cta-button {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .cta-button.dark {
+        background-color: #001f79;
+        color: #fff;
+      }
+
+      .cta-button.dark:hover {
+        background-color: #0030c4;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .app-info-section {
+          /* padding: 2rem 1rem; */
+          min-height: 30vh;
+        }
+
+        .content {
+          margin-bottom: 15rem;
+          padding: 0 1rem;
+          margin-top: 40px;
+        }
+
+        .phone-image-wrapper {
+          margin-top: 2rem;
+        }
+
+        .phone-image {
+          max-height: 230px;
+          width: auto;
+        }
+
+        .wide-button {
+          width: 100%;
+          max-width: 300px;
+        }
+      }
+
+      .footer {
+        background-color: #001f79; /* dark blue background */
+        color: #fff;
+        padding: 60px 20px 30px;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Watch Intro Button */
+      .btn-watch-intro {
+        background: none;
+        border: 2px solid #fff;
+        color: #fff;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 16px;
+        margin-bottom: 30px;
+      }
+
+      .btn-watch-intro i {
+        font-size: 20px;
+      }
+
+      .btn-watch-intro:hover {
+        background: #fff;
+        color: #001f79;
+      }
+
+      /* Layout Row + Col */
+      .footer .row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer .col {
+        min-width: 200px;
+      }
+
+      /* Footer Links Section */
+      .footer h6 {
+        font-weight: bold;
+        margin-bottom: 16px;
+        font-size: 16px;
+      }
+
+      .footer-link {
+        color: #ddd;
+        text-decoration: none;
+        font-size: 14px;
+        display: block;
+        margin: 6px 0;
+        transition: color 0.3s;
+      }
+
+      .footer-link:hover {
+        color: #fff;
+      }
+
+      /* Store Badges */
+      .store-badge {
+        width: 140px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .store-badge:hover {
+        transform: scale(1.05);
+      }
+
+      /* Footer Logo */
+      .footer-logo {
+        max-width: 160px;
+        margin-bottom: 10px;
+      }
+
+      .footer p {
+        font-size: 13px;
+        color: #ccc;
+        margin: 4px 0;
+      }
+
+      .textClass {
+        text-align: center;
+        justify-content: center;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .footer {
+          text-align: center;
+        }
+
+        .textClass {
+          text-align: center;
+          justify-content: center;
+        }
+
+        .footer .row {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .footer .col {
+          min-width: 100%;
+        }
+      }
+
+      /* Store Badges wrapper */
+      .store-badges {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .store-badge {
+        width: 140px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        display: block;
+      }
+
+      .store-badge:hover {
+        transform: scale(1.05);
+      }
+
+      /* Remove default list bullets */
+      .footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .footer {
+          text-align: center;
+        }
+
+        .footer .row {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .footer .col {
+          min-width: 100%;
+        }
+
+        /* Mobile me badges ek ke neeche ek */
+        .store-badges {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero-carousel">
+      <div class="hero-track">
+        <div class="carousel-slide">
+          <img src="/assets/banner 1 (1).png" alt="Banner 1" />
+        </div>
+        <div class="carousel-slide">
+          <img src="/assets/banner desktop 3.png" alt="Banner 2" />
+        </div>
+      </div>
+
+      <button class="carousel-control prev" aria-label="Previous">
+        &#10094;
+      </button>
+      <button class="carousel-control next" aria-label="Next">&#10095;</button>
+    </section>
+
+    <section class="accounting-section">
+      <h1>
+        Simplify Your Society's Finances<br />
+        <span class="secondTextColor">
+          with AppSociety Accounting Services
+        </span>
+      </h1>
+      <p>
+        Discover AppSociety Online Accounting – where updating a shared Excel
+        file is all it takes to manage your society's finances effortlessly. No
+        more complex tools or dealing with traditional accounting approach.
+        Simplify, own your data, and enjoy stress-free accounting anytime,
+        anywhere!
+      </p>
+      <button id="contactBtn">Contact Us Now</button>
+    </section>
+
+    <section class="homeSection">
+      <div class="container">
+        <h2 class="text-center textAdjust">What We Offer?</h2>
+
+        <!-- Desktop Grid -->
+        <div class="desktop-grid">
+          <div class="custom-row">
+            <!-- Feature cards will be inserted here by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Mobile Swiper -->
+        <div class="mobile-swiper">
+          <div class="swiper mobileSwiper">
+            <div class="swiper-wrapper">
+              <!-- Swiper slides will be inserted here by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curve SVG -->
+      <div style="width: 100%; bottom: -120px; z-index: 0; color: #0273b1">
+        <svg viewBox="0 0 1440 350" preserveAspectRatio="none" height="100%">
+          <path
+            d="M0,0 C360,330 1080,330 1440,0 L1440,350 L0,350 Z"
+            fill="#ffffff"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <section class="why-choose">
+      <div class="">
+        <h2 class="text-center custom-class">
+          Why choose
+          <span style="color: #0033cc"
+            >AppSociety Online Accounting Services?</span
+          >
+        </h2>
+
+        <!-- Desktop View -->
+        <div class="desktop-grid">
+          <div class="custom-row">
+            <div class="custom-col">
+              <div class="choose-card">
+                <div class="choose-card-top">
+                  <img src="assets/icons/folder.png" alt="Data Ownership" />
+                </div>
+                <div class="choose-card-bottom">
+                  <h5>Data Ownership & Accessibility</h5>
+                  <p>
+                    Say goodbye to dependency on any third party to provide
+                    crucial financial data. AppSociety ensures that societies
+                    own and access their data anytime, anywhere, putting you in
+                    control.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="custom-col">
+              <div class="choose-card">
+                <div class="choose-card-top">
+                  <img src="assets/icons/rupee.png" alt="Transparent Charges" />
+                </div>
+                <div class="choose-card-bottom">
+                  <h5>Standard Rates & Transparent Charges</h5>
+                  <p>
+                    AppSociety charges a flat rate per unit per month for
+                    comprehensive accounting services. No hidden costs, no
+                    surprises. Clear, transparent, and budget-friendly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Swiper -->
+        <div class="mobile-swiper">
+          <div class="swiper chooseSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="choose-card">
+                  <div class="choose-card-top">
+                    <img src="assets/icons/Vector.png" alt="Data Ownership" />
+                  </div>
+                  <div class="choose-card-bottom">
+                    <h5>Data Ownership & Accessibility</h5>
+                    <p>
+                      Say goodbye to dependency on any third party to provide
+                      crucial financial data. AppSociety ensures that societies
+                      own and access their data anytime, anywhere, putting you
+                      in control.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="choose-card">
+                  <div class="choose-card-top">
+                    <img
+                      src="assets/icons/Vector (1).png"
+                      alt="Transparent Charges"
+                    />
+                  </div>
+                  <div class="choose-card-bottom">
+                    <h5>Standard Rates & Transparent Charges</h5>
+                    <p>
+                      AppSociety charges a flat rate per unit per month for
+                      comprehensive accounting services. No hidden costs, no
+                      surprises. Clear, transparent, and budget-friendly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- pagination dots -->
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="society">Society Accounts</div>
+      <div class="tab" data-tab="member">Member Accounts</div>
+      <div class="tab" data-tab="payments">Online Payments</div>
+    </div>
+
+    <div id="society" class="tab-content active">
+      <p>Get free access & evaluate.</p>
+      <a href="#" class="btn">Know More</a>
+    </div>
+
+    <div id="member" class="tab-content">
+      <p>Manage member accounts efficiently.</p>
+      <a href="#" class="btn">Know More</a>
+    </div>
+
+    <div id="payments" class="tab-content">
+      <p>Secure and easy online payments.</p>
+      <a href="#" class="btn">Know More</a>
+    </div>
+
+    <!-- App Info Section -->
+    <div class="app-info-section mt-5">
+      <div class="background-layer"></div>
+
+      <!-- Text Content -->
+      <div class="content">
+        <h2 class="fw-bold">
+          <span class="textcolor">Dedicated App</span>
+          <span class="primarytextColor">for everyone!</span>
+        </h2>
+        <p class="textcolor mt-3 fs-5">
+          Discover AppSociety Online Accounting – where updating a shared Excel
+          file is all it takes to manage <br />
+          your society's finances effortlessly. No more complex tools or dealing
+          with traditional accounting approach. <br />Simplify, own your data,
+          and enjoy stress-free accounting anytime, anywhere!
+
+          <br />
+        </p>
+
+        <!-- Conditionally render button -->
+        <a href="#link" class="cta-button wide-button dark"
+          >Click Here To Know More</a
+        >
+      </div>
+
+      <!-- Phone Image -->
+      <div class="phone-image-wrapper">
+        <img
+          src="assets/Hand and iPhone 16 Pro-Photoroom.png"
+          alt="App Preview"
+          class="phone-image"
+        />
+      </div>
+    </div>
+    <!-- App Info Section End -->
+
+    <section class="accounting-section">
+      <h1>
+        Worried about
+        <span class="secondTextColor"> your Historical data? </span>
+      </h1>
+      <p>
+        Discover AppSociety Online Accounting – where updating a shared Excel
+        file is all it takes to manage your society's finances effortlessly. No
+        more complex tools or dealing with traditional accounting approach.
+        Simplify, own your data, and enjoy stress-free accounting anytime,
+        anywhere!
+      </p>
+      <button id="contactBtn">Contact Us Now</button>
+    </section>
+
+    <footer class="footer">
+      <!-- Watch Intro Button -->
+      <div class="textClass">
+        <button class="btn-watch-intro">
+          <i class="bi bi-play-circle-fill"></i>
+          <span>Watch Intro</span>
+        </button>
+      </div>
+
+      <div class="">
+        <div class="row">
+          <!-- Logo and Rights -->
+          <div class="col">
+            <img
+              src="assets/footerlogo.png"
+              alt="Anchorstone Logo"
+              class="footer-logo"
+            />
+            <p>
+              © 2024 - ANCHORSTONE SOFTWARE <br />
+              SOLUTIONS PVT. <br />LTD.
+            </p>
+            <p>All rights reserved - Enc By SNHL</p>
+          </div>
+          <!-- Company Links -->
+          <div class="col">
+            <h6>Company</h6>
+            <ul>
+              <li><a href="#" class="footer-link">Home</a></li>
+              <li><a href="#" class="footer-link">Product Features</a></li>
+              <li><a href="#" class="footer-link">FAQs</a></li>
+              <li><a href="#" class="footer-link">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Further Info -->
+          <div class="col">
+            <h6>Further Information</h6>
+            <ul>
+              <li>
+                <a href="#" class="footer-link">Terms & Privacy Policy</a>
+              </li>
+              <li><a href="#" class="footer-link">AppSociety Payments</a></li>
+              <li><a href="#" class="footer-link">Sitemap</a></li>
+            </ul>
+          </div>
+
+          <!-- App Download -->
+          <div class="col">
+            <h6>Download the App</h6>
+            <div class="store-badges">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png"
+                alt="Google Play"
+                class="store-badge"
+              />
+              <img
+                src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                alt="App Store"
+                class="store-badge"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      // ---------- HERO CAROUSEL ----------
+      let heroIndex = 0;
+      const heroTrack = document.querySelector(".hero-track");
+      const heroSlides = heroTrack
+        ? heroTrack.querySelectorAll(".carousel-slide")
+        : [];
+      const heroPrev = document.querySelector(".carousel-control.prev");
+      const heroNext = document.querySelector(".carousel-control.next");
+      const heroIntervalTime = 5000;
+      let heroSlideInterval;
+
+      function showHeroSlide(idx) {
+        if (!heroTrack || heroSlides.length === 0) return;
+        const clamped =
+          ((idx % heroSlides.length) + heroSlides.length) % heroSlides.length;
+        heroIndex = clamped;
+        heroSlides.forEach((s, i) =>
+          s.classList.toggle("active", i === clamped)
+        );
+        const offset = clamped * (heroTrack.clientWidth || window.innerWidth);
+        heroTrack.scrollTo({ left: offset, behavior: "smooth" });
+      }
+      function heroNextSlide() {
+        showHeroSlide(heroIndex + 1);
+      }
+      function heroPrevSlide() {
+        showHeroSlide(heroIndex - 1);
+      }
+      function startHeroAuto() {
+        stopHeroAuto();
+        heroSlideInterval = setInterval(heroNextSlide, heroIntervalTime);
+      }
+      function stopHeroAuto() {
+        if (heroSlideInterval) clearInterval(heroSlideInterval);
+      }
+
+      heroNext?.addEventListener("click", () => {
+        heroNextSlide();
+        startHeroAuto();
+      });
+      heroPrev?.addEventListener("click", () => {
+        heroPrevSlide();
+        startHeroAuto();
+      });
+      window.addEventListener("resize", () => showHeroSlide(heroIndex));
+      showHeroSlide(0);
+      startHeroAuto();
+
+      // Feature data
+      const features = [
+        {
+          icon: "assets/icons/servicePage/1.png",
+          title: "Generate Maintenance Bills",
+          description: "for any billing frequency",
+          isTopBlue: false,
+          colorClass: "feature-teal",
+          colorHex: "#00748c",
+        },
+        {
+          icon: "assets/icons/servicePage/2.png",
+          title: "Updating Cash and Bank",
+          description: "Payments and Receipts",
+          isTopBlue: false,
+          colorClass: "feature-salmon",
+          colorHex: "#A40E13",
+        },
+        {
+          icon: "assets/icons/servicePage/1.png",
+          title: "Log Purchase Bills",
+          description: "from Vendors/suppliers",
+          isTopBlue: false,
+          colorClass: "feature-teal",
+          colorHex: "#00748c",
+        },
+        {
+          icon: "assets/icons/servicePage/3.png",
+          title: "Track Fixed Deposits",
+          description: "of Society",
+          isTopBlue: false,
+          colorClass: "feature-pink",
+          colorHex: "#d22c7a",
+        },
+        {
+          icon: "assets/icons/servicePage/4.png",
+          title: "TDS/GST Statements",
+          description: "",
+          isTopBlue: false,
+          colorClass: "feature-purple",
+          colorHex: "#6657a1",
+        },
+        {
+          icon: "assets/icons/servicePage/5.png",
+          title: "Payment Reminders",
+          description: "thru SMS/Email",
+          isTopBlue: false,
+          colorClass: "feature-yellow",
+          colorHex: "#ecad30",
+        },
+        {
+          icon: "assets/icons/servicePage/6.png",
+          title: "Bank Reconciliation",
+          description: "",
+          isTopBlue: false,
+          colorClass: "feature-ligh_Pink",
+          colorHex: "#D22C7A",
+        },
+        {
+          icon: "assets/icons/servicePage/7.png",
+          title: "Member Outstanding Reports",
+          description: "",
+          isTopBlue: false,
+          colorClass: "feature-green",
+          colorHex: "#3ca381",
+        },
+        {
+          icon: "assets/icons/servicePage/8.png",
+          title: "Supplementary Bills",
+          description: "for various contributions",
+          isTopBlue: false,
+          colorClass: "feature_baby_pink",
+          colorHex: "#ff0088",
+        },
+        {
+          icon: "assets/icons/servicePage/9.png",
+          title: "Year-End Books",
+          description: "and Financial Statements",
+          isTopBlue: false,
+          colorClass: "feature_light_yellow",
+          colorHex: "#EFCF00",
+        },
+        {
+          icon: "assets/icons/servicePage/10.png",
+          title: "Audit Facilitation",
+          description: "",
+          isTopBlue: false,
+          colorClass: "feature_dark_red",
+          colorHex: "#EA0008",
+        },
+      ];
+
+      // Function to create a feature card
+      function createFeatureCard(feature) {
+        return `
+                <div class="feature-card">
+                    <div class="feature-card-top ${
+                      feature.isTopBlue
+                        ? `bottom-curve ${feature.colorClass}`
+                        : "bg-white bottom-curve"
+                    }">
+                        <div class="feature-icon">
+                            <img src="${feature.icon}" alt="${
+          feature.title
+        }" style="width: 8rem; height: 8rem;">
+                        </div>
+                    </div>
+                    <div class="feature-card-bottom text-center position-relative ${
+                      feature.isTopBlue ? "bg-white" : feature.colorClass
+                    }">
+                        ${
+                          !feature.isTopBlue
+                            ? `
+                            <div class="svg-top-curve">
+                                <svg viewBox="0 0 500 100" preserveAspectRatio="none" width="100%" height="50">
+                                    <path d="M0,0 C150,100 350,100 500,0 L500,100 L0,100 Z" fill="${feature.colorHex}"/>
+                                </svg>
+                            </div>
+                        `
+                            : ""
+                        }
+                        <h5 class="fw-bold ${
+                          feature.isTopBlue ? "textcolor" : "text-white"
+                        }">${feature.title}</h5>
+                        <p class="small ${
+                          feature.isTopBlue ? "text-black" : "text-light"
+                        }">${feature.description}</p>
+                    </div>
+                </div>
+            `;
+      }
+
+      // Render desktop cards
+      const desktopContainer = document.querySelector(".custom-row");
+      features.forEach((feature) => {
+        const col = document.createElement("div");
+        col.className = "custom-col";
+        col.innerHTML = `<div class="curve-container">${createFeatureCard(
+          feature
+        )}</div>`;
+        desktopContainer.appendChild(col);
+      });
+
+      // Render mobile swiper slides
+      const swiperWrapper = document.querySelector(".swiper-wrapper");
+      features.forEach((feature) => {
+        const slide = document.createElement("div");
+        slide.className = "swiper-slide";
+        slide.innerHTML = createFeatureCard(feature);
+        swiperWrapper.appendChild(slide);
+      });
+
+      // Initialize Swiper
+      document.addEventListener("DOMContentLoaded", function () {
+        const swiper = new Swiper(".mobileSwiper", {
+          spaceBetween: 16,
+          slidesPerView: 1.2,
+          grabCursor: true,
+          autoplay: {
+            delay: 2500,
+            disableOnInteraction: false,
+          },
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        new Swiper(".chooseSwiper", {
+          spaceBetween: 20,
+          slidesPerView: 1.1,
+          grabCursor: true,
+          pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+          },
+        });
+      });
+
+      const tabs = document.querySelectorAll(".tab");
+      const contents = document.querySelectorAll(".tab-content");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          // remove active classes
+          tabs.forEach((t) => t.classList.remove("active"));
+          contents.forEach((c) => c.classList.remove("active"));
+
+          // add active to clicked
+          tab.classList.add("active");
+          document.getElementById(tab.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

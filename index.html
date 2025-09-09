@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <!-- style -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar Start -->
+    <header>
+      <div class="container">
+        <!-- Logo -->
+        <a href="/" class="logo">
+          <img src="/assets/logo.png" alt="Logo" />
+        </a>
+
+        <!-- Right Section (Desktop) -->
+        <div class="desktop-cta">
+          <button class="cta-button dark">My Society</button>
+          <button class="cta-button dark">Contact Us</button>
+          <button class="cta-button primary">Free Subscription</button>
+        </div>
+
+        <!-- Right Section (Mobile) -->
+        <div class="mobile-right">
+          <button class="cta-button dark">Free Subscription</button>
+          <button class="menu-toggle" id="menuToggle">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav>
+        <ul>
+          <li><a href="/" class="active">Home</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/faqs">FAQs</a></li>
+          <li><a href="/accounting-services">Online Accounting Services</a></li>
+          <li><a href="/payments">AppSociety Payments</a></li>
+          <li><a href="/server.html">Added Services</a></li>
+          <li><a href="/articles">Articles</a></li>
+          <li><a href="/career">Career</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="/" class="active">Home</a>
+        <a href="/features">Features</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/accounting-services">Online Accounting Services</a>
+        <a href="/payments">AppSociety Payments</a>
+        <a href="/service-page">Added Services</a>
+        <a href="/articles">Articles</a>
+        <a href="/career">Career</a>
+
+        <div class="cta-group">
+          <button class="cta-button dark">My Society</button>
+          <button class="cta-button dark">Contact Us</button>
+        </div>
+      </div>
+    </header>
+    <!-- Navbar End -->
+
+    <!-- Hero Section Start -->
+    <section class="hero-carousel">
+      <div class="hero-track">
+        <div class="carousel-slide">
+          <img src="assets/banner 1 (1).png" alt="Banner 1" />
+        </div>
+        <div class="carousel-slide">
+          <img src="assets/banner desktop 3.png" alt="Banner 2" />
+        </div>
+        <!-- more slides if needed -->
+      </div>
+
+      <button class="carousel-control prev" aria-label="Previous">
+        &#10094;
+      </button>
+      <button class="carousel-control next" aria-label="Next">&#10095;</button>
+    </section>
+    <!-- Hero Section End -->
+
+    <!-- Smart Society Start -->
+    <section class="smart-society">
+      <div class="smart-container">
+        <!-- Title -->
+        <!-- <h2 class="smart-heading">
+          <span class="muted">Giant leap towards</span>
+          <span class="accent">a Smart Society!</span>
+        </h2> -->
+
+        <h2 class="fw-bold">
+          <span class="textcolor">Giant leap towards</span>
+          <span class="primarytextColor">a Smart Society!</span>
+        </h2>
+
+        <!-- Tabs -->
+        <ul class="tabs" id="tabs">
+          <li>
+            <button class="tab-btn is-active" data-tab="society">
+              For Society
+            </button>
+          </li>
+          <li>
+            <button class="tab-btn" data-tab="residents">For Residents</button>
+          </li>
+          <li>
+            <button class="tab-btn" data-tab="professionals">
+              For Professionals
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tab content -->
+        <div class="tab-content" role="tabpanel" aria-live="polite">
+          <div class="tab-pane is-active" id="society">
+            <p>
+              Our all-in-one solution empowers societies to streamline their
+              management, making it effortless and efficient. From simplified
+              accounting and billing to enhanced communication and transparency,
+              we offer the tools you need to create harmonious living
+              environments.
+            </p>
+            <p>
+              With AppSociety, you can reduce the burden of manual tasks, foster
+              community engagement, and ensure the financial health of your
+              society. Experience the future of society management, where
+              convenience meets connectivity, with AppSociety.
+            </p>
+          </div>
+
+          <div class="tab-pane" id="residents">
+            <p>
+              AppSociety makes everyday living easy for residents. Get instant
+              updates, pay bills online, and participate in community
+              discussions—all from one platform.
+            </p>
+            <p>
+              Stay informed, connected, and in control of your residential life
+              with tools designed for modern communities.
+            </p>
+          </div>
+
+          <div class="tab-pane" id="professionals">
+            <p>
+              For society managers and accountants, AppSociety offers powerful
+              tools to automate, organize, and optimize administrative
+              workflows.
+            </p>
+            <p>
+              Focus on what matters—growing your community—while we handle the
+              paperwork, reporting, and communication.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Smart Society End -->
+
+    <!-- Feature Section Start -->
+    <section class="features-section position-relative overflow-hidden">
+      <div class="main-class text-white text-center py-5">
+        <h2 class="fw-bold mb-2">
+          Experience community management at its best,
+        </h2>
+        <h3 class="fw-bold mb-5">Go live in less than 48 hours!</h3>
+
+        <!-- Desktop Grid -->
+        <div class="features-grid">
+          <!-- Cards will be inserted by JavaScript -->
+        </div>
+
+        <!-- Mobile Carousel -->
+        <div class="mobile-carousel">
+          <div class="carousel-container">
+            <!-- Slides will be inserted by JavaScript -->
+          </div>
+          <div class="carousel-dots">
+            <!-- Dots will be inserted by JavaScript -->
+          </div>
+        </div>
+
+        <div class="features-bottom-content text-white mt-5">
+          <h4 class="fw-bold">Explore <span>All Features</span></h4>
+          <p class="mb-3">
+            Check out all features that AppSociety has to offer today, <br />
+            while we keep adding many more.
+          </p>
+          <button class="cta-button white_color wide-button">Click here</button>
+        </div>
+      </div>
+
+      <!-- Bottom Curve -->
+      <div class="bottom-curve-svg">
+        <svg viewBox="0 0 1440 350" preserveAspectRatio="none" height="100%">
+          <path
+            d="M0,0 C360,330 1080,330 1440,0 L1440,350 L0,350 Z"
+            fill="#ffffff"
+          />
+        </svg>
+      </div>
+    </section>
+    <!-- Feature Section End -->
+
+    <!-- App Info Section -->
+    <div class="app-info-section mt-5">
+      <div class="background-layer"></div>
+
+      <!-- Text Content -->
+      <div class="content">
+        <h2 class="fw-bold">
+          <span class="textcolor">Manage Your Society</span>
+          <span class="primarytextColor">from your finger tips</span>
+        </h2>
+        <p class="textcolor mt-3 fs-5">Get free access & evaluate. .<br /></p>
+
+        <!-- Conditionally render button -->
+        <a href="#link" class="cta-button wide-button dark"
+          >Click Here To Know More</a
+        >
+      </div>
+
+      <!-- Phone Image -->
+      <div class="phone-image-wrapper">
+        <img
+          src="assets/Hand and iPhone 16 Pro-Photoroom.png"
+          alt="App Preview"
+          class="phone-image"
+        />
+      </div>
+    </div>
+    <!-- App Info Section End -->
+
+    <!-- Socity CTA Section -->
+    <section class="thin-hero" aria-labelledby="thin-hero-heading">
+      <div class="thin-hero__inner">
+        <h2 id="thin-hero-heading" class="thin-hero__title">
+          <span class="main_title"> Take a giant leap towards a </span>
+          <span class="thin-hero__highlight">Smart Society!</span>
+        </h2>
+
+        <button class="cta-button cta-primary" type="button">
+          Setup Your Society
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+
+    <footer class="footer">
+      <!-- Watch Intro Button -->
+      <div class="textClass">
+        <button class="btn-watch-intro">
+          <i class="bi bi-play-circle-fill"></i>
+          <span>Watch Intro</span>
+        </button>
+      </div>
+
+      <div class="">
+        <div class="row">
+          <!-- Logo and Rights -->
+          <div class="col">
+            <img
+              src="assets/footerlogo.png"
+              alt="Anchorstone Logo"
+              class="footer-logo"
+            />
+            <p>
+              © 2024 - ANCHORSTONE SOFTWARE <br />
+              SOLUTIONS PVT. <br />LTD.
+            </p>
+            <p>All rights reserved - Enc By SNHL</p>
+          </div>
+          <!-- Company Links -->
+          <div class="col">
+            <h6>Company</h6>
+            <ul>
+              <li><a href="#" class="footer-link">Home</a></li>
+              <li><a href="#" class="footer-link">Product Features</a></li>
+              <li><a href="#" class="footer-link">FAQs</a></li>
+              <li><a href="#" class="footer-link">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Further Info -->
+          <div class="col">
+            <h6>Further Information</h6>
+            <ul>
+              <li>
+                <a href="#" class="footer-link">Terms & Privacy Policy</a>
+              </li>
+              <li><a href="#" class="footer-link">AppSociety Payments</a></li>
+              <li><a href="#" class="footer-link">Sitemap</a></li>
+            </ul>
+          </div>
+
+          <!-- App Download -->
+          <div class="col">
+            <h6>Download the App</h6>
+            <div class="store-badges">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png"
+                alt="Google Play"
+                class="store-badge"
+              />
+              <img
+                src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                alt="App Store"
+                class="store-badge"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
